@@ -47,6 +47,7 @@ PUMP_SERIAL_NUMBER = int(get_number('PUMP_SERIAL_NUMBER', '11111111'))
 
 NS_URL = get('NS_URL', 'https://yournightscouturl/')
 NS_SECRET = get('NS_SECRET', 'apisecret')
+NS_ENABLED = get('NS_ENABLED', 'TRUE').lower() in ('true', '1', 't')
 
 if not get('NS_SECRET') and get('API_SECRET'):
     print('API_SECRET environment variable is set, overriding NS_SECRET')
@@ -54,6 +55,12 @@ if not get('NS_SECRET') and get('API_SECRET'):
 
 NS_SKIP_TLS_VERIFY = get_bool('NS_SKIP_TLS_VERIFY', 'false')
 NS_IGNORE_CONN_ERRORS = get_bool('NS_IGNORE_CONN_ERRORS', 'false')
+
+# MQTT integration
+MQTT_BROKER_URL = get('MQTT_BROKER_URL', 'mqtt://localhost:1883')
+MQTT_USERNAME = get('MQTT_USERNAME', 'user')
+MQTT_PASSWORD = get('MQTT_PASSWORD', 'password')
+MQTT_ENABLED = get('MQTT_ENABLED','FALSE').lower() in ('true', '1', 't')
 
 # This should be the timezone your pump is set to.
 TIMEZONE_NAME = get('TIMEZONE_NAME', 'America/New_York')

@@ -24,11 +24,16 @@ try:
         TCONNECT_EMAIL,
         TCONNECT_PASSWORD,
         TCONNECT_REGION,
+        NS_ENABLED,
         NS_URL,
         NS_SECRET,
         NS_SKIP_TLS_VERIFY,
         PUMP_SERIAL_NUMBER,
-        NS_IGNORE_CONN_ERRORS
+        NS_IGNORE_CONN_ERRORS,
+        MQTT_ENABLED,
+        MQTT_BROKER_URL,
+        MQTT_USERNAME,
+        MQTT_PASSWORD
     )
     from . import secret
 except Exception as e:
@@ -92,7 +97,7 @@ def main(*args, **kwargs):
         logging.warn('NO USERNAME WAS PROVIDED. Ensure you have set TCONNECT_EMAIL appropriately.')
     if TCONNECT_PASSWORD == 'password':
         logging.warn('NO PASSWORD WAS PROVIDED. Ensure you have set TCONNECT_PASSWORD appropriately.')
-    if NS_URL == 'https://yournightscouturl/':
+    if NS_ENABLED and NS_URL == 'https://yournightscouturl/':
         logging.warn('NO NIGHTSCOUT URL WAS PROVIDED. Ensure your have set NS_URL appropriately.')
     if PUMP_SERIAL_NUMBER == '11111111':
         if args.tandem_source:
